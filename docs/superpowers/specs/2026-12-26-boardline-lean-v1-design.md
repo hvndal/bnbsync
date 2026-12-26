@@ -13,6 +13,7 @@ It is built to be sold to other hosts. It should feel calm and private: no ads, 
 ## Goals
 
 - Show which platform and account each booking came from, and say when that is uncertain.
+- Warn when one platform has a booking that another has not blocked.
 - Show every home's occupancy and next turnover on one screen.
 - Message the cleaner and other helpers by the route they prefer.
 - Say honestly how fresh the data is and when a feed is broken.
@@ -77,6 +78,13 @@ Every stay shows where it was booked. Calendars copy bookings to each other as b
 - The host can set the source by hand, including "Direct". That choice survives syncs.
 - A [third-party guide reports](https://hostport.co/booking-com-calendar-sync) that every Booking.com event reads "CLOSED - Not available", so a paid stay looks like a closed date. Airbnb [labels reservations "Reserved"](https://www.ownerrez.com/forums/general-help/airbnb-ical-change). Check both, and Vrbo, against real feeds.
 - Platform is shown as a name and icon, not colour alone. Today and Upcoming can be filtered by platform or account.
+
+### Double-booking check
+
+- For each home with two or more feeds, compare them. If a reservation's nights are not covered in another feed, show "Booked on Airbnb, still open on Booking.com", with **Open** (that platform) and **Check again**.
+- Run it after every refresh. If the gap is still there after 6 hours (my call), say the connection between the two sites may be broken. A feed that failed to load is never counted as "open".
+- The app only reads feeds. The host fixes the gap on the platform, and the app never claims to prevent double bookings.
+- **Unverified:** this works only if each platform's feed includes dates it copied from the others. Test with real feeds before building it; if a platform's feed does not, hide the check for that pair.
 
 ### Board
 
@@ -159,7 +167,7 @@ Warm, minimal, editorial: strong type, generous space, colour used mainly for wa
 
 ## Testing
 
-Unit tests for parsing (date and date-time, UTC and TZID, folded lines, exclusive end), merging, booking source, same-day, overlap and open nights, change detection, and the "changed since told" rule and message templates. Use sanitised copies of real feeds as fixtures. iCloud sync and background refresh are checked on real devices. Purchases tested with a StoreKit configuration file.
+Unit tests for parsing (date and date-time, UTC and TZID, folded lines, exclusive end), merging, booking source, the double-booking check, same-day, overlap and open nights, change detection, and the "changed since told" rule and message templates. Use sanitised copies of real feeds as fixtures. iCloud sync and background refresh are checked on real devices. Purchases tested with a StoreKit configuration file.
 
 ## Left to the builder
 
@@ -167,7 +175,7 @@ Storage format, code structure, screen navigation, visual detail and icon.
 
 ## Build order
 
-1. Read real feeds, merge duplicates and detect changes.
+1. Read real feeds, merge duplicates, detect changes and run the double-booking check.
 2. Board, refresh and the freshness stamp.
 3. People, templates, "told" tracking and reminders.
 4. iCloud sync and purchases, then a trial with 3 to 5 hosts.
