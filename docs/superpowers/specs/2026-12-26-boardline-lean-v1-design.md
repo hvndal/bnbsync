@@ -4,7 +4,7 @@ Status: draft for approval. "My call" marks a choice the author made that the ow
 
 ## Intent
 
-Boardline is for hosts with 1 to 10 short-term rentals who arrange cleaning themselves. It answers two questions: which homes are turning over, and has the right person been told?
+Boardline is for hosts with 1 to 10 short-term rentals who arrange cleaning themselves. Many take bookings through several platforms and accounts. It answers three questions: which platform and account did each booking come from, which homes are turning over, and has the right person been told?
 
 It is built to be sold to other hosts. It should feel calm and private: no ads, accounts, subscriptions or server.
 
@@ -12,6 +12,7 @@ It is built to be sold to other hosts. It should feel calm and private: no ads, 
 
 ## Goals
 
+- Show which platform and account each booking came from, and say when that is uncertain.
 - Show every home's occupancy and next turnover on one screen.
 - Message the cleaner and other helpers by the route they prefer.
 - Say honestly how fresh the data is and when a feed is broken.
@@ -53,22 +54,37 @@ The owner chose A.
 ### Homes
 
 - Name (required), address (free text), default check-out and check-in times (my call: 11:00 and 16:00), time zone (defaults to the phone's).
-- One or more feeds, each with a channel tag (Airbnb, Vrbo, Booking.com, Other), URL and optional lag label such as `~3h`.
+- One or more feeds, each with a channel tag (Airbnb, Vrbo, Booking.com, Other), an account name such as "Airbnb · Mum's account", URL and optional lag label such as `~3h`.
 - One or more people, each with a name, phone number (with country code) and preferred way to send: Messages, WhatsApp or Share. The first is the default cleaner. The same person can serve several homes.
 - Feed URLs are private links. Keep them out of logs and store them securely, including in iCloud.
 
 ### Stays
 
 - Every event in a feed counts as a stay, including blocked nights (my call: a needless warning is better than a missed clean). Events that look like blocks are labelled "Blocked", and the host can mark one "Not a stay". That choice survives syncs.
-- Events with the same start and end dates in two feeds of one home are one stay showing both channels. Only exact matches merge (my call). Every other stay keeps its own check-out; a partial overlap involving a "Blocked" event reads "Check dates" instead of "Overlap".
+- Events with the same start and end dates in two feeds of one home are one stay, with one booking source (below). Only exact matches merge (my call). Every other stay keeps its own check-out; a partial overlap involving a "Blocked" event reads "Check dates" instead of "Overlap".
 - The host can type a guest name or note onto a stay.
+
+### Booking source
+
+Every stay shows where it was booked. Calendars copy bookings to each other as blocked nights, so a feed containing a stay does not prove it was booked there.
+
+| What the feeds show for the same dates | Label |
+|---|---|
+| A reservation in one feed, blocks in others | That platform and account |
+| A Booking.com block, with only non-reservation blocks elsewhere | "Likely Booking.com" (my call) |
+| Only blocks otherwise, or reservations in two feeds | "Source unclear" (two reservations also warn of a double booking) |
+
+- The host can set the source by hand, including "Direct". That choice survives syncs.
+- A [third-party guide reports](https://hostport.co/booking-com-calendar-sync) that every Booking.com event reads "CLOSED - Not available", so a paid stay looks like a closed date. Airbnb [labels reservations "Reserved"](https://www.ownerrez.com/forums/general-help/airbnb-ical-change). Check both, and Vrbo, against real feeds.
+- Platform is shown as a name and icon, not colour alone. Today and Upcoming can be filtered by platform or account.
 
 ### Board
 
 ```
 TODAY · Sat 26 Dec
 ● Maple St    OUT 11:00 → IN 16:00   SAME-DAY
-              Airbnb · fetched 14m ago      [Text Ana]
+              Airbnb (main) → Booking.com   [Text Ana]
+              fetched 14m ago
 ● Lake Cabin  OUT 10:00 → 3 open nights
               Vrbo · fetched 14m ago        [Text Jo]
 ! Loft        Dates changed since you told Sam
@@ -143,7 +159,7 @@ Warm, minimal, editorial: strong type, generous space, colour used mainly for wa
 
 ## Testing
 
-Unit tests for parsing (date and date-time, UTC and TZID, folded lines, exclusive end), merging, same-day, overlap and open nights, change detection, and the "changed since told" rule and message templates. Use sanitised copies of real feeds as fixtures. iCloud sync and background refresh are checked on real devices. Purchases tested with a StoreKit configuration file.
+Unit tests for parsing (date and date-time, UTC and TZID, folded lines, exclusive end), merging, booking source, same-day, overlap and open nights, change detection, and the "changed since told" rule and message templates. Use sanitised copies of real feeds as fixtures. iCloud sync and background refresh are checked on real devices. Purchases tested with a StoreKit configuration file.
 
 ## Left to the builder
 
