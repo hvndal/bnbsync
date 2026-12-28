@@ -1,10 +1,10 @@
-# BnBCal build prompt
+# Pillow & Toast build prompt
 
 Copy everything below into your coding tool. It replaces `docs/superpowers/specs/2026-12-26-boardline-lean-v1-design.md` wherever the two differ.
 
 ---
 
-You are a senior iOS engineer, product designer and App Store localiser. Build **BnBCal**, a native iOS app. Work in the stages in section 13. Finish, test and show each stage before starting the next. Facts below were checked on 2026-12-26. Items marked **[verify]** need real accounts or devices: never mark one as passed yourself. Build on made-up sample feeds, ask me at the start for real `.ics` files with private details removed, and give me a device-test checklist. These gate release, not building. Until tested, label the calendar disagreement check and auto-send "Beta" and keep them out of marketing. Building needs a Mac with Xcode.
+You are a senior iOS engineer, product designer and App Store localiser. Build **Pillow & Toast**, a native iOS app. Work in the stages in section 13. Finish, test and show each stage before starting the next. Facts below were checked on 2026-12-26. Items marked **[verify]** need real accounts or devices: never mark one as passed yourself. Build on made-up sample feeds, ask me at the start for real `.ics` files with private details removed, and give me a device-test checklist. These gate release, not building. Until tested, label the calendar disagreement check and auto-send "Beta" and keep them out of marketing. Building needs a Mac with Xcode.
 
 ## 1. The idea
 
@@ -14,7 +14,7 @@ Pitch: **"Know your calendars agree, and your cleaner knows."**
 
 The app **reads** calendar links (.ics). It does not take bookings, block dates, change platform calendars, handle payments or ever message guests automatically. It spots clashes. It never claims to prevent them, to sync in real time, to work for any hotel or to keep anyone legally compliant.
 
-Similar apps already exist, including pay-once rental calendars. BnBCal must win on: clear booking source, the calendar disagreement check, one message per cleaner, and real localisation.
+Similar apps already exist, including pay-once rental calendars. Pillow & Toast must win on: clear booking source, the calendar disagreement check, one message per cleaner, and real localisation.
 
 ## 2. Who it serves
 
@@ -72,7 +72,9 @@ Limits to respect: [Booking.com calendar sync](https://partner.booking.com/en-us
 
 **Feel:** warm minimalism, editorial, calm, premium. Inspired by the warmth of good travel apps, but with its own identity. Do not copy Airbnb's colours, logo, type or layouts.
 
-**Tokens (starting point, check contrast):** paper `#FAF7F2`, surface `#FFFFFF`, ink `#1F1B16`, muted `#6F675E`, accent deep green `#2F5D50`, warning amber `#9A6212`, clash brick `#A23B2A`. Dark mode: warm near-black `#171411`. Type: system serif (New York) for large titles, SF Pro for everything else, Dynamic Type throughout. 8-point spacing, 20-point card corners, soft single shadows.
+**Tokens (check contrast):** paper `#FFFAFB`, surface `#FFFFFF`, ink `#2A1A1F`, muted `#75595F`, accent rose `#A83A64`, blush `#FBE3EB`, warning amber `#8A5A0F`, clash brick `#A23B2A`. Do not use Airbnb's coral. Type: Figtree (open licence), system font for Japanese and Korean, Dynamic Type throughout. 8-point spacing, 20-point card corners, soft single shadows.
+
+**Logo:** pink arch, scalloped-roof house whose walls are calendar bars, message bubble, on white.
 
 **Screens:** onboarding, Today, Calendar, Messages (who to tell), Properties, property detail with change log, add-feed guide per platform ("where to find your calendar link"), settings, paywall.
 
@@ -134,24 +136,24 @@ Rules: name and subtitle 30 characters; [keywords 100 bytes](https://developer.a
 
 | Locale | App name | Subtitle | Keywords |
 |---|---|---|---|
-| en-US | BnBCal: Host Calendar | Rental sync & turnover planner | `vacation,booking,double,cleaner,cleaning,schedule,ics,short,term,property,manager,guest,checkout` |
-| en-GB | BnBCal: Holiday Let Diary | Booking sync & changeover plan | `cottage,self,catering,double,cleaner,calendar,ics,guesthouse,rota,linen,property,owner,host` |
-| en-AU | BnBCal: Stay Calendar | Holiday rental sync & cleans | `short,accommodation,double,booking,cleaner,changeover,turnover,ics,host,property,roster,linen` |
-| en-CA | BnBCal: Rental Calendar | Cottage & host booking sync | `vacation,chalet,cabin,turnover,cleaner,double,schedule,ics,short,term,property,manager,suite` |
-| ja | BnBCal 民泊予約カレンダー | ダブルブッキング確認・清掃依頼 | `一元管理,カレンダー同期,宿泊管理,ゲストハウス,貸別荘,チェックアウト` |
-| ko | BnBCal 숙소 예약 캘린더 | 중복예약 확인과 청소 요청 | `게스트하우스,오버부킹,달력연동,동기화,공유숙박,방막기,풀빌라,호스트` |
-| de-DE | BnBCal: Belegungskalender | Ferienwohnung & Gästewechsel | `vermieter,ferienhaus,buchung,reinigung,doppelbuchung,pension,gästezimmer,fewo,putzplan,anreise` |
-| fr-FR | BnBCal: Planning locatif | Réservations, ménage et gîtes | `calendrier,location,saisonnière,meublé,tourisme,chambre,hôtes,conciergerie,surréservation,loueur` |
-| fr-CA | BnBCal: Calendrier locatif | Chalets, réservations, ménage | `location,court,terme,conciergerie,hôte,propriétaire,chambre,villégiature,touristique,gîte` |
-| it | BnBCal: Affitti brevi | Calendario prenotazioni unico | `casa,vacanze,pulizie,struttura,ricettiva,overbooking,host,agriturismo,camere,checkin,planning,ospiti` |
-| es-ES | BnBCal: Alquiler turístico | Calendario de reservas único | `piso,vacacional,casa,rural,limpieza,overbooking,anfitrión,apartamento,huéspedes,sincronizar,hostal` |
-| es-MX | BnBCal: Renta vacacional | Calendario de reservaciones | `cabaña,departamento,casa,limpieza,anfitrión,huésped,sobreventa,hospedaje,posada,overbooking,villa` |
-| pt-BR | BnBCal: Agenda de Reservas | Calendário de aluguel e faxina | `anfitrião,temporada,pousada,overbooking,diarista,hóspede,imóvel,sincronizar,chalé,check-in` |
-| pt-PT | BnBCal: Alojamento Local | Calendário, reservas e limpeza | `anfitrião,overbooking,sincronizar,hóspede,apartamento,moradia,turismo,rural,senhorio,check-in` |
-| nl-NL | BnBCal: Boekingsagenda | Verhuurkalender en schoonmaak | `vakantiewoning,vakantiehuis,wisseldag,dubbele,boeking,verhuurder,huisje,gasten,synchroniseren` |
-| sv | BnBCal: Bokningskalender | Stuguthyrning och städning | `dubbelbokning,uthyrare,värd,korttidsuthyrning,bytesstädning,fritidshus,stuga,synka,gäster` |
-| nb | BnBCal: Bookingkalender | Hytteutleie, utvask, oversikt | `dobbeltbooking,utleier,korttidsutleie,vert,leilighet,synkronisere,gjester,innsjekk,vaskehjelp` |
-| da | BnBCal: Udlejningskalender | Sommerhus og rengøring | `skiftedag,dobbeltbooking,udlejer,feriebolig,slutrengøring,værelse,lejlighed,gæster,synkronisering` |
+| en-US | Pillow & Toast: Host Calendar | Rental sync & turnover planner | `vacation,booking,double,cleaner,cleaning,schedule,ics,short,term,property,manager,guest,checkout` |
+| en-GB | Pillow & Toast | Booking sync & changeover plan | `cottage,self,catering,double,cleaner,calendar,ics,guesthouse,rota,linen,property,owner,host` |
+| en-AU | Pillow & Toast: Stay Calendar | Holiday rental sync & cleans | `short,accommodation,double,booking,cleaner,changeover,turnover,ics,host,property,roster,linen` |
+| en-CA | Pillow & Toast | Cottage & host booking sync | `vacation,chalet,cabin,turnover,cleaner,double,schedule,ics,short,term,property,manager,suite` |
+| ja | Pillow & Toast 民泊予約カレンダー | ダブルブッキング確認・清掃依頼 | `一元管理,カレンダー同期,宿泊管理,ゲストハウス,貸別荘,チェックアウト` |
+| ko | Pillow & Toast 숙소 예약 캘린더 | 중복예약 확인과 청소 요청 | `게스트하우스,오버부킹,달력연동,동기화,공유숙박,방막기,풀빌라,호스트` |
+| de-DE | Pillow & Toast | Ferienwohnung & Gästewechsel | `vermieter,ferienhaus,buchung,reinigung,doppelbuchung,pension,gästezimmer,fewo,putzplan,anreise` |
+| fr-FR | Pillow & Toast | Réservations, ménage et gîtes | `calendrier,location,saisonnière,meublé,tourisme,chambre,hôtes,conciergerie,surréservation,loueur` |
+| fr-CA | Pillow & Toast | Chalets, réservations, ménage | `location,court,terme,conciergerie,hôte,propriétaire,chambre,villégiature,touristique,gîte` |
+| it | Pillow & Toast: Affitti brevi | Calendario prenotazioni unico | `casa,vacanze,pulizie,struttura,ricettiva,overbooking,host,agriturismo,camere,checkin,planning,ospiti` |
+| es-ES | Pillow & Toast | Calendario de reservas único | `piso,vacacional,casa,rural,limpieza,overbooking,anfitrión,apartamento,huéspedes,sincronizar,hostal` |
+| es-MX | Pillow & Toast | Calendario de reservaciones | `cabaña,departamento,casa,limpieza,anfitrión,huésped,sobreventa,hospedaje,posada,overbooking,villa` |
+| pt-BR | Pillow & Toast | Calendário de aluguel e faxina | `anfitrião,temporada,pousada,overbooking,diarista,hóspede,imóvel,sincronizar,chalé,check-in` |
+| pt-PT | Pillow & Toast | Calendário, reservas e limpeza | `anfitrião,overbooking,sincronizar,hóspede,apartamento,moradia,turismo,rural,senhorio,check-in` |
+| nl-NL | Pillow & Toast: Boekingsagenda | Verhuurkalender en schoonmaak | `vakantiewoning,vakantiehuis,wisseldag,dubbele,boeking,verhuurder,huisje,gasten,synchroniseren` |
+| sv | Pillow & Toast | Stuguthyrning och städning | `dubbelbokning,uthyrare,värd,korttidsuthyrning,bytesstädning,fritidshus,stuga,synka,gäster` |
+| nb | Pillow & Toast | Hytteutleie, utvask, oversikt | `dobbeltbooking,utleier,korttidsutleie,vert,leilighet,synkronisere,gjester,innsjekk,vaskehjelp` |
+| da | Pillow & Toast | Sommerhus og rengøring | `skiftedag,dobbeltbooking,udlejer,feriebolig,slutrengøring,værelse,lejlighed,gæster,synkronisering` |
 
 Localise the whole app too: dates, week start, name order, address format, currency, formality and message templates.
 
@@ -195,7 +197,7 @@ Cinematic 35 mm: warm light, soft grain, shallow focus, gentle motion blur. Hand
 
 ## 14. Before release
 
-- The owner chose the name "BnBCal" knowing that [Airbnb says not to use "bnb" in product names](https://www.airbnb.com/help/article/3233). Clear it with a trademark search, keep the display name easy to change, and name platforms only factually in body text, with a not-affiliated line.
+- Clear the name "Pillow & Toast" with a trademark search (a bed and breakfast uses a similar name). Never put "bnb" in the name; name platforms only factually in body text, with a not-affiliated line.
 - Privacy policy, support page, App Privacy answers, privacy manifest.
 - [EU trader status](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/): a trader's address, phone and email are shown publicly.
 - Apply to the Small Business Program. Leave mainland China out at first.
