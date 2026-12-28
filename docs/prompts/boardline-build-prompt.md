@@ -117,10 +117,10 @@ Every touch answers with a pressed state, motion and, where meaningful, haptic. 
 | Product | Base (US) | Tier 2 (30% off) | Tier 3 (60% off) |
 |---|---|---|---|
 | Free | 0 | 0 | 0 |
-| Portfolio: 5 properties, 25 units | $19.99 | about $13.99 | about $7.99 |
-| Pro: unlimited | $39.99 | about $27.99 | about $15.99 |
+| Host: 5 properties, 25 units | $39.99 | about $27.99 | about $15.99 |
+| Pro: unlimited | $79.99 | about $55.99 | about $31.99 |
 
-Free: 1 property, up to 3 units, all core features. Add a Portfolio-to-Pro upgrade product at about the difference.
+Free: 1 property, up to 3 units, all core features. Add a Host-to-Pro upgrade product at about the difference.
 
 - **Tier 1:** US, CA, UK, IE, AU, NZ, DE, FR, NL, BE, AT, CH, LU, SE, NO, DK, FI, IS, JP, KR, SG, HK, AE, IL.
 - **Tier 2:** ES, IT, PT, GR, PL, CZ, SK, SI, HR, HU, EE, LV, LT, TW, SA, CL, UY.

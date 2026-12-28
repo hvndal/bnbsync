@@ -153,9 +153,9 @@ Jo · 1 home                        Told
 | Product | Price (my call) | Allows |
 |---|---|---|
 | Free | $0 | 1 home, every feature |
-| `unlock_portfolio_5` | $19.99 | 5 homes |
-| `unlock_operator_pro` | $39.99 | Unlimited homes |
-| `upgrade_portfolio_to_pro` | $20.00 or nearest price tier | Unlimited, for Portfolio owners |
+| `unlock_portfolio_5` | $39.99 | 5 homes |
+| `unlock_operator_pro` | $79.99 | Unlimited homes |
+| `upgrade_portfolio_to_pro` | $39.99 | Unlimited, for Portfolio owners |
 
 - The old `unlock_solo_remove_ads` product and rewarded video are removed.
 - Restore Purchases is available. The paywall appears only when adding a home beyond the limit.
@@ -185,4 +185,4 @@ Storage format, code structure, screen navigation, visual detail and icon.
 Building can start on made-up sample feeds (my call). Real feeds and host conversations gate release, and parser rules are revised against them.
 
 1. Get one or two real feeds from each supported site, with personal details and private links removed.
-2. Show three to five hosts the board sketch and ask how they tell their cleaner today, when it last went wrong, and whether they would pay about $20 once to fix it.
+2. Show three to five hosts the board sketch and ask how they tell their cleaner today, when it last went wrong, and whether they would pay about $40 once to fix it.
