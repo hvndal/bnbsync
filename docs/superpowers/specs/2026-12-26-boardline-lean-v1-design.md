@@ -1,10 +1,10 @@
-# Pillow & Toast: lean turnover version
+# BnBloom: lean turnover version
 
 Status: draft for approval. "My call" marks a choice the author made that the owner has not confirmed.
 
 ## Intent
 
-Pillow & Toast is for hosts with 1 to 10 short-term rentals who arrange cleaning themselves. Many take bookings through several platforms and accounts. It answers three questions: which platform and account did each booking come from, which homes are turning over, and has the right person been told?
+BnBloom is for hosts with 1 to 10 short-term rentals who arrange cleaning themselves. Many take bookings through several platforms and accounts. It answers three questions: which platform and account did each booking come from, which homes are turning over, and has the right person been told?
 
 It is built to be sold to other hosts. It should feel calm and private: no ads, accounts, subscriptions or server.
 
